@@ -2,24 +2,23 @@ package auth;
 
 public class AuthService {
 
-	public boolean login(String id, String password) {
-	    validateInput(id, password);
-	    findUser(id);
-	    checkPassword(password);
-	    issueToken(id);
+    private JwtTokenProvider jwtTokenProvider = new JwtTokenProvider();
 
-	    return true;
-	}
+    public boolean login(String id, String password) {
+        validateInput(id, password);
+        findUser(id);
+        checkPassword(password);
+        jwtTokenProvider.issueToken(id);
 
-	private void validateInput(String id, String password) {
-	}
+        return true;
+    }
 
-	private void findUser(String id) {
-	}
+    private void validateInput(String id, String password) {
+    }
 
-	private void checkPassword(String password) {
-	}
+    private void findUser(String id) {
+    }
 
-	private void issueToken(String id) {
-	}
+    private void checkPassword(String password) {
+    }
 }
