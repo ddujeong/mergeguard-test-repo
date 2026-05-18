@@ -6,6 +6,7 @@ public class AuthService {
 
     public boolean login(String id, String password) {
         validateInput(id, password);
+        checkBlockedUser(id);
         findUser(id);
         checkPassword(password);
         jwtTokenProvider.issueToken(id);
@@ -20,5 +21,7 @@ public class AuthService {
     }
 
     private void checkPassword(String password) {
+    }
+    private void checkBlockedUser(String id) {
     }
 }
